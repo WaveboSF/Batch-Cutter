@@ -2,7 +2,7 @@
 
 **Cut videos in batches on macOS, Windows and Linux.** Mark a section in one reference video and apply the same edit to the files you select. Remove commercials, copy scenes or put clips in a new order. Cuts without rotation use stream copy and start on keyframes.
 
-**[macOS 0.99](https://github.com/WaveboSF/Batch-Cutter/releases/tag/v0.99) · [Windows and Linux 0.98](https://github.com/WaveboSF/Batch-Cutter/releases/tag/v0.98)**
+**[Download Batch Cutter 0.99 for macOS, Windows and Linux](https://github.com/WaveboSF/Batch-Cutter/releases/tag/v0.99)**
 
 ![Batch Cutter 0.98 on Linux: the empty window at the start](docs/images/batch-cutter-0.98.png)
 
@@ -10,16 +10,28 @@
 
 | Platform | Download | Checksum |
 |---|---|---|
-| macOS 0.99, Apple silicon and Intel | [Universal ZIP](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-macos-universal.zip) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-macos-universal.zip.sha256) |
-| Windows 10/11, x64 | [Zip](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.98/Batch-Cutter-0.98-windows-x64.zip) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.98/Batch-Cutter-0.98-windows-x64.zip.sha256) |
-| Linux, x86-64, glibc 2.43+ | [Archive](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.98/Batch-Cutter-0.98-linux-x86_64.tar.gz) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.98/Batch-Cutter-0.98-linux-x86_64.tar.gz.sha256) |
+| macOS, Apple silicon and Intel | [Universal ZIP](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-macos-universal.zip) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-macos-universal.zip.sha256) |
+| Windows 10/11, x64 | [Zip](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-windows-x64.zip) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-windows-x64.zip.sha256) |
+| Linux, x86-64, glibc 2.43+ | [Archive](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-linux-x86_64.tar.gz) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-linux-x86_64.tar.gz.sha256) |
 
-## macOS 0.99
+## What's new in 0.99
 
 - Rotate the preview and output 90° left or right, or 180°. At 0° the existing keyframe cut stays lossless. Rotation encodes the main video in H.264 and copies selected audio tracks. Use a container that supports H.264.
 - To rotate a whole video, clear In and Out, choose the angle and select **Start batch cut**. With the default settings the original is kept with an `_org` suffix.
 - To save a selection, use **Add** and **Start parts export**. Optional start, end and rotation arguments set up the edit without starting a job.
-- **Open results in Converter** finds the installed companion in your Applications folder.
+- **Open results in Converter** finds the installed companion in the default per-user installation folder on all three platforms.
+- For example, open a video with `--in 10 --out 25 --rotate 90` to preview a selection from 10 to 25 seconds. Each argument is optional.
+
+## Installation
+
+### Windows and Linux
+
+- **Windows x64** · Extract the ZIP and run `install-batch-cutter.cmd`. The app is unsigned, so SmartScreen may show a warning.
+- **Linux x86-64** · Extract the archive and run `sh install-batch-cutter.sh` in the extracted folder. The binary requires glibc 2.43 or newer.
+
+Both installers work for the current user. You can also run the extracted program directly. The archives do not include FFmpeg.
+
+### macOS
 
 1. Extract the universal ZIP and open the support folder.
 2. Run `install-batch-cutter.command` to install `Batch Cutter.app` in `~/Applications`.
