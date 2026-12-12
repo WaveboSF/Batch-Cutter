@@ -1,6 +1,6 @@
 # Batch Cutter
 
-**A batch video cutter for macOS, Windows and Linux.** Mark a stretch in one reference file - with the picture, the stereo sound wave, mouse-wheel zoom and playback - cut it out or copy it into a row of parts, and every checked file of the folder is cut the same way. At 0° the cut copies picture and sound and starts on a real keyframe. Built for removing commercials from recordings - and for putting scenes together in an order of your own.
+**Cut videos in batches on macOS, Windows and Linux.** Mark a section in one reference video and apply the same edit to the files you select. Remove commercials, copy scenes or put clips in a new order. Cuts without rotation use stream copy and start on keyframes.
 
 **[macOS 0.99](https://github.com/WaveboSF/Batch-Cutter/releases/tag/v0.99) · [Windows and Linux 0.98](https://github.com/WaveboSF/Batch-Cutter/releases/tag/v0.98)**
 
@@ -21,11 +21,13 @@
 - To save a selection, use **Add** and **Start parts export**. Optional start, end and rotation arguments set up the edit without starting a job.
 - **Open results in Converter** finds the installed companion in your Applications folder.
 
-Download **Batch-Cutter-0.99-macos-universal.zip**, extract it and run `install-batch-cutter.command` in the support folder. It installs `Batch Cutter.app` in `~/Applications` for the current user.
+1. Extract the universal ZIP and open the support folder.
+2. Run `install-batch-cutter.command` to install `Batch Cutter.app` in `~/Applications`.
+3. Open the app from your Applications folder.
 
 You need `ffmpeg`, `ffprobe` and `ffplay`. Homebrew users can install FFmpeg with `brew install ffmpeg`. The app also checks `/opt/homebrew/bin` and `/usr/local/bin`.
 
-The universal binary includes Apple silicon and Intel. Tested on Apple silicon with FFmpeg 9.1. The Intel build has not been run. The installer signs the local copy ad hoc. The app is not notarized by Apple.
+The universal app includes builds for Apple silicon and Intel. We tested on Apple silicon with FFmpeg 9.1. The Intel build is untested. The installer signs the local copy ad hoc. Apple has not notarized it, so macOS may display a warning.
 
 ## What it does
 
@@ -34,7 +36,7 @@ The universal binary includes Apple silicon and Intel. Tested on Apple silicon w
 - A part can be put into the video again at another place, also several times; marks can be found by picture; sound tracks and subtitles can be left out; a run can be taken back.
 - A cut without rotation copies the selected streams without re-encoding.
 
-## New in 0.98
+## Editing features introduced in 0.98
 
 - **Delete (D) really cuts out, Add (A) copies.** What is cut out leaves the timeline and the gap closes; a red line marks the cut, and the stretch stands in the row of the parts in red. Add puts a green copy there and leaves the video as it is.
 - **The row of the parts:** a click chooses a part and Space plays it, a double click selects it for the export, a drag puts it at another place of the row. The right button puts a part into the video again (at the playhead, at a cut, several times), puts it back where it was, or turns red into green and green into red.
@@ -47,11 +49,11 @@ The universal binary includes Apple silicon and Intel. Tested on Apple silicon w
 
 ## Requirements
 
-`ffmpeg`, `ffprobe` and `ffplay` (8.x and 9.1 tested) in `PATH` or next to the program. Linux needs glibc 2.43 or newer (Ubuntu 26.04 or newer). The Windows file is not code-signed, so SmartScreen may warn on first start. No macOS build is published.
+`ffmpeg`, `ffprobe` and `ffplay` (8.x and 9.1 tested) in `PATH` or next to the program. Linux needs glibc 2.43 or newer (Ubuntu 26.04 or newer). The Windows file is not code-signed, so SmartScreen may warn on first start.
 
 ## Together with FFmpeg CC GUI
 
-Batch Cutter is the companion of **[FFmpeg CC GUI](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/latest)**, the ffmpeg converter from the same author: its **Batch Cutter** button starts the cutter on the Batch Folder or the Input File, and the cutter can hand its results back to the converter.
+Use **Open results in Converter** to send one file or a folder to [FFmpeg CC GUI](https://github.com/WaveboSF/FFmpeg-CC-GUI). Its **Batch Cutter** button sends the input file or batch folder back to the cutter.
 
 ## Contributors
 
