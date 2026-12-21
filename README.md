@@ -1,18 +1,20 @@
-# Batch Cutter
+# Batch Cutter 0.99
 
 **Cut videos in batches on macOS, Windows and Linux.** Mark a section in one reference video and apply the same edit to the files you select. Remove commercials, copy scenes or put clips in a new order. Cuts without rotation use stream copy and start on keyframes.
 
-**[Download Batch Cutter 0.99 for macOS, Windows and Linux](https://github.com/WaveboSF/Batch-Cutter/releases/tag/v0.99)**
+**[Download Batch Cutter 0.99](https://github.com/WaveboSF/Batch-Cutter/releases/tag/v0.99)** · [Installation](#installation) · [Changelog](CHANGELOG.md)
 
-![Batch Cutter 0.98 on Linux: the empty window at the start](docs/images/batch-cutter-0.98.png)
+![Batch Cutter 0.99 on Linux with the reference file list, editing controls and output options](docs/images/batch-cutter-0.99.png)
 
-*Batch Cutter 0.98 on Linux - the empty window at the start.*
+*Batch Cutter 0.99 on Linux. Choose a folder, then double-click a video to set the reference for the batch.*
 
 | Platform | Download | Checksum |
 |---|---|---|
 | macOS, Apple silicon and Intel | [Universal ZIP](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-macos-universal.zip) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-macos-universal.zip.sha256) |
-| Windows 10/11, x64 | [Zip](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-windows-x64.zip) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-windows-x64.zip.sha256) |
+| Windows 10/11, x64 | [ZIP](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-windows-x64.zip) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-windows-x64.zip.sha256) |
 | Linux, x86-64, glibc 2.43+ | [Archive](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-linux-x86_64.tar.gz) | [SHA-256](https://github.com/WaveboSF/Batch-Cutter/releases/download/v0.99/Batch-Cutter-0.99-linux-x86_64.tar.gz.sha256) |
+
+Each **SHA-256** link provides the checksum for the package on the same row. The GitHub source archives contain documentation and licence files only.
 
 ## What's new in 0.99
 
@@ -43,21 +45,16 @@ The universal app includes builds for Apple silicon and Intel. We tested on Appl
 
 ## What it does
 
-- Choose one file as the reference and mark a stretch on it. **Delete (D)** cuts it out - the gap closes, the timeline always shows the result - and **Add (A)** copies it into the row of the parts. **Start batch cut** writes every checked file the same way; the result takes the original's name and the original is kept as `A_org.mkv`.
-- **Start parts export** writes the green parts of the row in the order you put them in - as one video (`A_parts.mkv`) or each as a file of its own.
-- A part can be put into the video again at another place, also several times; marks can be found by picture; sound tracks and subtitles can be left out; a run can be taken back.
-- A cut without rotation copies the selected streams without re-encoding.
+- Pick a reference video and mark a section with **Mark In** and **Mark Out**. **Delete (D)** removes that section and closes the gap. **Add (A)** copies it to the parts row and keeps the original timeline intact.
+- **Start batch cut** applies the edit to every checked file. With the default settings, the edited file takes the original name and the original is kept with the `_org` suffix.
+- **Start parts export** saves the selected green parts in order, either as one video or as separate files. You can still export parts after a batch cut if you kept the original.
+- Choose which audio tracks and subtitles to keep, find marks by picture or undo a batch.
 
-## Editing features introduced in 0.98
+## Working with parts
 
-- **Delete (D) really cuts out, Add (A) copies.** What is cut out leaves the timeline and the gap closes; a red line marks the cut, and the stretch stands in the row of the parts in red. Add puts a green copy there and leaves the video as it is.
-- **The row of the parts:** a click chooses a part and Space plays it, a double click selects it for the export, a drag puts it at another place of the row. The right button puts a part into the video again (at the playhead, at a cut, several times), puts it back where it was, or turns red into green and green into red.
-- **Start parts export** writes the selected green parts in the order of the row - one video or one file each. Beside each input the row stays after Start batch cut, and the parts are read from the kept original.
-- **Playing over a cut** shows what the result will have there; Shift+K plays around a cut; a click on the picture plays and stops.
-- **The right button on the timeline** opens a menu of what it hit - what is marked, a cut, a marker or the ground.
-- **M switches the sound** (the marker key is N now); Del and Ins do what D and A do.
-- A cleaner window: Mark In and Mark Out side by side, no line of text between the buttons and the parts; what is rounded to keyframes stands behind ".ext" in Output options, what is to be said over the picture for a few seconds.
-- Presets saved with 0.95 to 0.97 are read.
+- Click a part to highlight it and press **Space** to play it. Double-click to include it in the export or remove it from the export selection.
+- Drag parts into a new order. Right-click a part to restore it, insert a copy at the playhead or change whether it is kept.
+- Click the preview to play or pause. Press **Shift+K** to preview a cut, **M** to toggle sound and **N** to add a marker.
 
 ## Requirements
 
@@ -78,4 +75,4 @@ maintainer sets the direction, decides what ships—and occasionally says,
 
 Three of us made this one: S.F. (direction and decisions), Claude from Anthropic and Codex from OpenAI.
 
-The public repository contains downloads, documentation and notices; the application source remains private. MIT licence (`LICENSE`); the licences of the built-in libraries are listed in `LICENSES/THIRD-PARTY-CRATES.txt`.
+The public repository contains downloads, documentation and notices. The application source remains private. See the [MIT licence](LICENSE) and [third-party licences](LICENSES/THIRD-PARTY-CRATES.txt).
